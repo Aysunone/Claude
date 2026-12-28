@@ -79,5 +79,10 @@ npm run jobs:nightly  # expires bonus credit, releases stock held by unpaid card
 
 **Home page bottle.** `src/lib/photo-turn.ts` turns the bottle of `hero-editorial.jpg` in WebGL and moves its shadow with it. The numbers in it, `hero-plate.jpg` and the rectangle in `hero-bottle.tsx` were fitted to that one photo, so replacing the photo means refitting all of them.
 
+**Static copy for GitHub Pages** (https://aysunone.github.io/Claude/). Pages serves the repository root, so the committed `site/`, `index.html`, `404.html` and `.nojekyll` are the live demo. They are generated: never edit them by hand, change the app or `scripts/static-site` and rebuild. Storefront changes do not reach the demo until then.
+- To rebuild, with the database running: `npm run build`, start the server with `SITE_URL=https://aysunone.github.io npx next start -p 3002 -H localhost`, then run `npx tsx --conditions=react-server --env-file-if-exists=.env scripts/static-site/build.ts`. It deletes and rewrites `site/`.
+- `build.ts` fetches every storefront page in all three languages and rewrites the HTML with regular expressions tied to the current markup (product cards, pager, language switch, home page assistant section), so changing that markup can break the export. React is stripped; `client.ts` is bundled to `site/site.js` and reimplements the interactive parts over `data.json`.
+- Account, admin and assistant pages are left out. Pictures are not copied: pages point at `/Claude/public/art`, so `public/art` must stay committed.
+
 **Styling.** Colour tokens in `src/app/globals.css` use `light-dark()` and are exposed as Tailwind colours, so prefer `bg-surface`, `text-muted` and the like over `dark:` variants. Shared classes such as `btn`, `btn-line`, `field` and `wrap` are defined there too.
 
