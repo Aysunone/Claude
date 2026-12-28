@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@custom-variant dark { @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) & { @slot; } } :root[data-theme="dark"] & { @slot; } }
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#faf8f4, #141311); --alt: light-dark(#f4f0e8, #1b1a17); --surface: light-dark(#ffffff, #201e1b); --ink: light-dark(#1c1b19, #f4f0e8); --soft: light-dark(#3a3733, #d8d0c3); --muted: light-dark(#6d665c, #a79e91); --line: light-dark(#ddd4c6, #38342e);
+  --accent: light-dark(#1c1b19, #f4f0e8); --on-accent: light-dark(#faf8f4, #1c1b19); --accent-hover: light-dark(#4a1c24, #c5ad82); --gold: light-dark(#8c6f3f, #c5ad82); --wine: light-dark(#4a1c24, #dba3ab); --night: light-dark(#1c1b19, #0d0c0b); --ok: light-dark(#2e4a36, #93bf9d); --bad: light-dark(#8f2331, #ef8b8f);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@theme inline {
+  --color-bg: var(--bg); --color-alt: var(--alt); --color-soft: var(--soft); --color-night: var(--night); --color-surface: var(--surface); --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line); --color-accent: var(--accent); --color-on-accent: var(--on-accent); --color-gold: var(--gold); --color-wine: var(--wine); --color-ok: var(--ok); --color-bad: var(--bad);
+  --font-display: var(--font-serif-display); --font-sans: var(--font-text);
+  --ease-silk: cubic-bezier(.22, 1, .36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: .9375rem; line-height: 1.65; transition: background-color .5s var(--ease-silk), color .5s var(--ease-silk); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary, [role="button"], select { cursor: pointer; }
+  :focus-visible { outline: 1.5px solid var(--gold); outline-offset: 2px; }
+  /* Slim scrollbar: a fine line that floats on the page colour and thickens under the pointer. */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-button { display: none; }
+  ::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid transparent; border-radius: 99px; background: color-mix(in srgb, var(--gold) 55%, transparent) content-box; }
+  ::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: var(--gold); }
+  ::-webkit-scrollbar-thumb:active { border-width: 2px; background-color: var(--wine); }
+  @supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--gold) 55%, transparent) transparent; } }
+  ::selection { background: #4a1c24; color: #faf8f4; }
+  dialog { color: inherit; overscroll-behavior: contain; }
+  /* The page behind an open window stays where it is. */
+  html:has(dialog[open]) { overflow: hidden; }
+  img { -webkit-user-drag: none; user-select: none; }
+}
+@utility wrap { width: 100%; max-width: 87.5rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+@utility btn { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3rem; padding: .85rem 2rem; background: var(--accent); color: var(--on-accent); font-size: .75rem; font-weight: 500; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; text-align: center; transition: background-color .22s var(--ease-silk), color .22s, opacity .22s; &:hover:not(:disabled) { background: var(--accent-hover); } &:disabled { opacity: .45; cursor: not-allowed; } }
+@utility btn-line { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3rem; padding: .85rem 2rem; border: 1px solid currentColor; font-size: .75rem; font-weight: 500; letter-spacing: .14em; line-height: 1.3; text-transform: uppercase; text-align: center; transition: background-color .22s var(--ease-silk), color .22s; &:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--bg); } &:disabled { opacity: .45; cursor: not-allowed; } }
+@utility btn-light { background: #faf8f4; color: #1c1b19; &:hover:not(:disabled) { background: #e8dfd1; } }
+@utility more { display: inline-flex; align-items: center; gap: .5rem; width: fit-content; padding-block: .35rem 4px; border-bottom: 1px solid currentColor; font-size: .75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; transition: opacity .22s, gap .22s; &:hover { opacity: .72; gap: .75rem; } }
+@utility eyebrow { font-size: .6875rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+@utility caps { font-size: .6875rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+@utility sect { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
+@utility h-sec { font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.08; }
+/* Paints a full-width band behind a box that sits inside .wrap, without causing sideways scrolling. */
+@utility band { border-image: linear-gradient(to top, var(--line) 1px, var(--alt) 1px) fill 0 / 0 / 0 100vw; }
+@utility link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color .3s; &:hover { text-decoration-color: currentColor; } }
+@utility field { width: 100%; min-height: 3rem; padding: .7rem .95rem; background: var(--surface); font-size: max(1rem, 14px); @media (pointer: fine) { font-size: .875rem; } color: var(--ink); border: 1px solid var(--line); border-radius: 0; transition: border-color .2s; &:hover { border-color: var(--muted); } &:focus { border-color: var(--ink); outline: 1px solid var(--ink); outline-offset: 0; } &[aria-invalid="true"] { border-color: var(--bad); } &::placeholder { color: var(--muted); opacity: .85; } }
+@utility glass { background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); }
+@utility skeleton { background: linear-gradient(100deg, var(--line) 30%, color-mix(in srgb, var(--line) 45%, var(--bg)) 50%, var(--line) 70%) 0 0 / 220% 100%; animation: sheen 1.6s linear infinite; }
+
+@keyframes sheen { to { background-position: -220% 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes drop { 0% { transform: translateY(-14px) scale(.7); opacity: 0; } 35% { opacity: 1; transform: none; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .9s var(--ease-silk) both; }
+  @supports (animation-timeline: view()) { .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; } }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+dialog.sheet { margin: 0; max-width: none; max-height: none; height: 100dvh; background: var(--bg); color: var(--ink); opacity: 1; transform: none; transition: transform .45s var(--ease-silk), opacity .3s, overlay .45s allow-discrete, display .45s allow-discrete; &::backdrop { background: #1c1b196b; } &:not([open]) { opacity: 0; transform: translateX(-24px); } }
+@starting-style { dialog.sheet[open] { opacity: 0; transform: translateX(-24px); } }
