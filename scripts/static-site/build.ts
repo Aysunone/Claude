@@ -33,7 +33,7 @@ function move(href: string) {
 const CARD = /<li><article [\s\S]*?<\/article><\/li>/g;
 function convert(html: string, page: string) {
   const at = page.replace(/^\/(ru|en)(?=\/|$)/, "") || "/", now = page.match(/^\/(ru|en)(?=\/|$)/)?.[1] ?? "az";
-  const langs = (cls: string) => `<div role="group" class="flex items-center text-[.6875rem] font-medium tracking-[.1em] ${cls}">${LOCALES.map((l) => `<a data-locale lang="${l}" href="${move((l === "az" ? "" : `/${l}`) + at)}" ${l === now ? 'aria-current="true"' : ""} class="flex min-h-11 items-center px-1.5 uppercase transition-colors ${l === now ? "text-ink underline decoration-wine underline-offset-8" : "text-muted hover:text-ink"}">${l}</a>`).join("")}</div>`;
+  const langs = (cls: string) => `<div role="group" class="flex items-center text-[.6875rem] font-medium tracking-[.1em] ${cls}">${LOCALES.map((l) => `<a data-locale lang="${l}" href="${(l === "az" ? "" : `/${l}`) + at}" ${l === now ? 'aria-current="true"' : ""} class="flex min-h-11 items-center px-1.5 uppercase transition-colors ${l === now ? "text-ink underline decoration-wine underline-offset-8" : "text-muted hover:text-ink"}">${l}</a>`).join("")}</div>`;
   let n = 0;
   html = html.replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/g, "").replace(/<div hidden id="S:\w+"><div role="group"[\s\S]*?<\/div><\/div>/g, "").replace(/<!--\$\?--><template id="B:\w+"><\/template>[\s\S]*?<!--\/\$-->/g, () => langs(n++ ? "" : "mr-2 hidden lg:flex"));
   if (n !== 2) throw new Error(`${page}: ${n} language switches`);
